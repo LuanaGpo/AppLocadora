@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AppLocadora.Views.PgSplash"
+             BackgroundColor="#1E1E1E"
+             NavigationPage.HasNavigationBar="False">
+
+    <StackLayout VerticalOptions="Center" HorizontalOptions="Center">
+        <Image x:Name="imgLogo" 
+               Source="logo.jpg" 
+               WidthRequest="150" 
+               HeightRequest="150" 
+               Opacity="0" 
+               Scale="0.5"/>
+        <Label x:Name="lblTitulo"
+               Text="LOCACAR" 
+               TextColor="#F3C300" 
+               FontSize="24" 
+               FontAttributes="Bold" 
+               Margin="0,20,0,0" 
+               Opacity="0"
+               HorizontalOptions="Center"/>
+    </StackLayout>
+</ContentPage>

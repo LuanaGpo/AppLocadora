@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:AppLocadora.ViewModels"
+             x:Class="AppLocadora.Views.PgCliente"
+             x:Name="paginaCliente"
+             Title="Área do Cliente"
+             BackgroundColor="#F5F5F5">
+
+    <ContentPage.BindingContext>
+        <vm:ItemViewModel />
+    </ContentPage.BindingContext>
+
+    <StackLayout Padding="20" Spacing="15">
+        <Label x:Name="lblBoasVindas" FontSize="20" FontAttributes="Bold" HorizontalOptions="Center" TextColor="#1E1E1E" />
+
+        <Frame CornerRadius="10" Padding="15" BorderColor="#E0E0E0" HasShadow="False" BackgroundColor="White">
+            <StackLayout>
+                <Label Text="Selecione o período desejado:" FontAttributes="Bold" FontSize="14" TextColor="#1E1E1E" Margin="0,0,0,10"/>
+                <Grid ColumnDefinitions="*, *">
+                    <StackLayout Grid.Column="0">
+                        <Label Text="Retirada" FontSize="12" TextColor="Gray"/>
+                        <DatePicker Date="{Binding DataInicioLocacao}" Format="dd/MM/yyyy" TextColor="#1E1E1E" BackgroundColor="#F5F5F5" />
+                    </StackLayout>
+                    <StackLayout Grid.Column="1" Margin="10,0,0,0">
+                        <Label Text="Devolução" FontSize="12" TextColor="Gray"/>
+                        <DatePicker Date="{Binding DataFimLocacao}" Format="dd/MM/yyyy" TextColor="#1E1E1E" BackgroundColor="#F5F5F5" />
+                    </StackLayout>
+                </Grid>
+            </StackLayout>
+        </Frame>
+
+        <Label Text="Catálogo de Veículos" FontAttributes="Bold" FontSize="16" TextColor="Gray" Margin="0,5,0,0" />
+
+        <CollectionView ItemsSource="{Binding Carros}" HeightRequest="350">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame CornerRadius="12" Margin="0,0,0,10" Padding="15" BorderColor="Transparent" HasShadow="True" BackgroundColor="White">
+                        <StackLayout Orientation="Horizontal" HorizontalOptions="FillAndExpand">
+
+                            <StackLayout HorizontalOptions="StartAndExpand" VerticalOptions="Center">
+                                <Label Text="{Binding Modelo}" FontAttributes="Bold" FontSize="18" TextColor="#1E1E1E"/>
+                                <Label Text="{Binding Placa}" TextColor="Gray" FontSize="14" />
+                                <Label Text="{Binding Status}" TextColor="DarkBlue" FontSize="12" FontAttributes="Italic" Margin="0,5,0,0"/>
+                            </StackLayout>
+                            <Button Text="ALUGAR" 
+                                    Command="{Binding BindingContext.SelecionarCarroCommand, Source={x:Reference paginaCliente}}" 
+                                    CommandParameter="{Binding .}" 
+                                    HorizontalOptions="End" 
+                                    BackgroundColor="#F3C300" 
+                                    TextColor="#1E1E1E" 
+                                    CornerRadius="8" 
+                                    FontAttributes="Bold"
+                                    HeightRequest="40">
+                                <Button.Triggers>
+                                    <DataTrigger TargetType="Button" Binding="{Binding Status}" Value="Alugado">
+                                        <Setter Property="Text" Value="INDISPONÍVEL" />
+                                        <Setter Property="BackgroundColor" Value="LightGray" />
+                                        <Setter Property="IsEnabled" Value="False" />
+                                    </DataTrigger>
+                                </Button.Triggers>
+                            </Button>
+                        </StackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button Text="MEU HISTÓRICO" BackgroundColor="#1E1E1E" TextColor="White" CornerRadius="10" FontAttributes="Bold" HeightRequest="50" Clicked="OnHistoricoClicked" />
+    </StackLayout>
+</ContentPage>
